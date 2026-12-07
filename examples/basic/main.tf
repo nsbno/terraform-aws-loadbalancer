@@ -9,18 +9,18 @@ provider "aws" {
 
 data "aws_vpc" "main" {
   tags = {
-	Name = "shared"
+    Name = "shared"
   }
 }
 
 data "aws_subnets" "public" {
   filter {
-	name   = "vpc-id"
-	values = [data.aws_vpc.main.id]
+    name   = "vpc-id"
+    values = [data.aws_vpc.main.id]
   }
 
   tags = {
-	Tier = "Public"
+    Tier = "Public"
   }
 }
 
@@ -31,13 +31,13 @@ module "lb_certificate" {
 }
 
 module "lb" {
-  source      = "../../"
+  source = "../../"
 
   type        = "application"
   name_prefix = "basic-example"
 
-  vpc_id      = data.aws_vpc.main.id
-  subnet_ids  = data.aws_subnets.public.ids
+  vpc_id     = data.aws_vpc.main.id
+  subnet_ids = data.aws_subnets.public.ids
 
   certificate_arns = [module.lb_certificate.arn]
 }
