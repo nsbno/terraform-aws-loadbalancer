@@ -55,7 +55,8 @@ variable "tags" {
 }
 
 variable "ssl_policy" {
-  description = "The security policy that defines which protocols and ciphers are supported by the load balancer."
+  description = "The security policy that defines which protocols and ciphers are supported by the load balancer. If you expect to receive traffic from outdated clients (<= Java 7), you may need to use another SSL policy"
   type        = string
-  default     = "ELBSecurityPolicy-TLS-1-2-2017-01"
+  // The default should support and prefer post-quantum cryptographic algorithms
+  default = "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
 }

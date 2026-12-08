@@ -35,15 +35,15 @@ output "security_group_id" {
 
 output "https_listener_arn" {
   description = "Listener for HTTPS (port 443) traffic"
-  value = try(aws_lb_listener.https[0].arn, null)
+  value       = try(aws_lb_listener.https[0].arn, null)
 }
 
 output "http_listener_arn" {
   description = "Listener for HTTP (port 80) traffic"
-  value = try(aws_lb_listener.http[0].arn, null)
+  value       = try(aws_lb_listener.http[0].arn, null)
 }
 
 output "https_test_listener_arn" {
   description = "Listener for HTTPS (port 8443) traffic"
-  value = try(aws_lb_listener.https_test[0].arn, null)
+  value       = try(aws_lb_listener.https_test[0].arn, null)
 }
